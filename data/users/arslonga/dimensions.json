@@ -1,7 +1,7 @@
 {
   "version": "1.0",
-  "last_extraction": "2026-11-28T18:01:46.929837+00:00",
-  "total_sessions_processed": 349,
+  "last_extraction": "2026-11-30T18:05:28.856648+00:00",
+  "total_sessions_processed": 350,
   "layers": {
     "1": {
       "name": "人格特质 (Personality)",
@@ -9319,6 +9319,105 @@
           "superseded_by": null,
           "history": [],
           "auto_diff": "Gate5 LIVE (text-embedding-3-small). max cosine 0.671 vs 「对含糊的『待你决策』零容忍，先把决策点降维成可裁决结构」——同属 L2 决策风格但判据不同：那条讲待决项降维，本条讲「原样重问=答案层级错位」的信号解读。其余近邻 0.63/0.62/0.61。判定：<0.72 无冲突，非近重复。"
+        },
+        {
+          "id": "insight_2026-11-30T18:05:28.856648+00:00_0",
+          "date": "2026-11-30",
+          "dimension": "决策风格",
+          "layer": "L2",
+          "insight": "变更类请求先做双重审计：依赖面 + 资产存量。用户提「换/改/重建」时第一问是「有啥注意事项」，要的是这次动作会牵动哪些配置、进程、记录（包括容易被漏掉的第三条 DNS 记录、仍跑着旧配置的长驻进程）；当 agent 提议新建凭据或重建组件时，会要求回溯该组件最初配置时的记录，先证明没有可复用的现成资产，再把「以后还会做哪些动作」逐项映射成所需权限，标准是「完备到不需要下一轮再调整」。可迁移判据：变更方案必须先给 ①依赖面清单（含漏点）②本地资产盘点（state / scripts / vault / 历史会话）③能力完备性矩阵，三项缺一即被退回重做。",
+          "confidence": "high",
+          "evidence": "「我要换dmit an5的ip，我直接在dmit面板操作更换然后发你，能行不，有啥注意事项吗」；「你最好确认一下，回顾一下最初让你配置cf这条腿时候的记录，看看新创建这个token到底给你哪些权限是完备的，别后续又得调整」（agent 据此在 ~/.hermes/state/cf.env 找到既有 token 并实测 DNS:Edit 可用，避免了重建）",
+          "memory_type": "preference",
+          "state": "provisional",
+          "source": "hermes-cron",
+          "provenance": {
+            "source_run_id": "cron_20261130_0200",
+            "source_turn_id": 0,
+            "extraction_model": "deepseek-flash",
+            "extraction_method": "cron",
+            "confidence_at_extraction": 0.85,
+            "user_confirmed": false,
+            "confirmation_turn_id": null
+          },
+          "provenance_chain": [
+            {
+              "action": "extracted",
+              "source_run_id": "cron_20261130_0200",
+              "source_turn_id": 0,
+              "model": "deepseek-flash",
+              "timestamp": "2026-11-30T18:05:28.856648+00:00"
+            }
+          ],
+          "superseded_by": null,
+          "history": [],
+          "auto_diff": "semantic NN max cosine 0.6709 (改动既有配置的完成判据是双向断言). 区别：该条讲改完后的双向校验，本条讲动工前的依赖面枚举+存量盘点+权限完备性矩阵，时间轴与对象都不同。"
+        },
+        {
+          "id": "insight_2026-11-30T18:05:28.856648+00:00_2",
+          "date": "2026-11-30",
+          "dimension": "决策风格",
+          "layer": "L2",
+          "insight": "新资产的用途验收按层递进：连通性 → IP/身份质量 → 某一个具体业务能不能用，每层都要零成本的可执行验证。到具体业务层会直接问「能不能不买会员就测」，把「验证成本」与「使用价值」分开——只为真实使用付费，不为验证本身付费。判据：回答「能否用作 X」时须给 ①现在能测到哪一层 ②免费验证的边界与止步点 ③剩下那一段必须付费才能补、值多少钱；把「开个会员试试」当默认建议等于没回答。",
+          "confidence": "medium",
+          "evidence": "「用作netflix线路机可行吗」→「netfliix可以直接测试吗 是不是必须得先开netflix会员才行」；agent 用免登录差分测试证明无登录态只能验连通、验不了解锁，结论落在「别为了验证去订阅」",
+          "memory_type": "preference",
+          "state": "provisional",
+          "source": "hermes-cron",
+          "provenance": {
+            "source_run_id": "cron_20261130_0200",
+            "source_turn_id": 0,
+            "extraction_model": "deepseek-flash",
+            "extraction_method": "cron",
+            "confidence_at_extraction": 0.85,
+            "user_confirmed": false,
+            "confirmation_turn_id": null
+          },
+          "provenance_chain": [
+            {
+              "action": "extracted",
+              "source_run_id": "cron_20261130_0200",
+              "source_turn_id": 0,
+              "model": "deepseek-flash",
+              "timestamp": "2026-11-30T18:05:28.856648+00:00"
+            }
+          ],
+          "superseded_by": null,
+          "history": [],
+          "auto_diff": "semantic NN max cosine 0.5359 (对既有资产问的是能力档位而不是二值可用性). 区别：该条讲能力分档提问，本条讲按层推进的验收顺序 + 验证成本与使用价值分离。"
+        },
+        {
+          "id": "insight_2026-11-30T18:05:28.856648+00:00_3",
+          "date": "2026-11-30",
+          "dimension": "推理风格",
+          "layer": "L2",
+          "insight": "用户会把历史上的单次事故当作当前决策的硬约束来使用（「我们就是因为某类 IP 被全禁 TCP 才换了付费 IP」），可接受的回答形态是：先核清证据单位（被封的是一个 IP、一个 /22、还是一整家）、再给反向样本、最后用当前实测收口。判据：这类「上次因此吃过亏」的提问，第一动作是查当时证据覆盖了几个样本，而不是接受段级结论；只说「应该不会重演」或直接附和会被当成没回答。",
+          "confidence": "medium",
+          "evidence": "「还记得之前我们就是因为179的ip被全禁tcp了才换了154的付费ip，现在又恢复成免费179的ip了」→ agent 回应：当时只测了那一个 IP、无同 /22 样本；154.17.11.49 上线 12 小时内 443 出现 4/8 间歇过滤（反证段不是决定因素）；新 IP 30 轮 × 4 端口全通、ICMP 0 丢包。用户随后要求跑 IPQuality 脚本继续验证，未再坚持段级结论。",
+          "memory_type": "fact",
+          "state": "provisional",
+          "source": "hermes-cron",
+          "provenance": {
+            "source_run_id": "cron_20261130_0200",
+            "source_turn_id": 0,
+            "extraction_model": "deepseek-flash",
+            "extraction_method": "cron",
+            "confidence_at_extraction": 0.85,
+            "user_confirmed": false,
+            "confirmation_turn_id": null
+          },
+          "provenance_chain": [
+            {
+              "action": "extracted",
+              "source_run_id": "cron_20261130_0200",
+              "source_turn_id": 0,
+              "model": "deepseek-flash",
+              "timestamp": "2026-11-30T18:05:28.856648+00:00"
+            }
+          ],
+          "superseded_by": null,
+          "history": [],
+          "auto_diff": "semantic NN max cosine 0.5965 (判决性实验). 区别：该条讲用实验区分同构假设，本条讲把历史事故结论按证据单位（单 IP vs 段）重新定界并给反向样本。"
         }
       ]
     },
@@ -14211,6 +14310,39 @@
           "superseded_by": null,
           "history": [],
           "auto_diff": "🟢 max cos 0.574 vs「验收以现场实测为终止条件」(L4)"
+        },
+        {
+          "id": "insight_2026-11-30T18:05:28.856648+00:00_1",
+          "date": "2026-11-30",
+          "dimension": "行为模式",
+          "layer": "L4",
+          "insight": "「你建议如何」是委托落地、不是索要选项：对可回退的本机改动（脚本改动带备份、状态 flag 一行可重建），用户接受 agent 直接给结论并实施，不要求再等一轮追认；但影响域一旦触及出口、路由或拓扑，即使同样问「建议如何」也要求显式许可。判据：按「可回退性 + 影响域」两级判定——可回退的本地改动直接做并附回退命令，改路由/拓扑必须先问；把两类混成「一律先问」会被视为拖沓，把路由改动当成建议随手做则越界。",
+          "confidence": "medium",
+          "evidence": "用户「两个小决定：Shadowrocket暂不更新，egress-watchdog 的邮件告警你建议如何」→ agent 直接实施告警分级（critical 发邮件+Telegram / info 仅 Telegram）、解除静音并跑通道自检，用户未反对即进入下一话题；同一会话 agent 对「加流媒体 select 组」写「要不要我改？说一句就动（这是路由变更，我不会自己决定）」未被质疑",
+          "memory_type": "preference",
+          "state": "provisional",
+          "source": "hermes-cron",
+          "provenance": {
+            "source_run_id": "cron_20261130_0200",
+            "source_turn_id": 0,
+            "extraction_model": "deepseek-flash",
+            "extraction_method": "cron",
+            "confidence_at_extraction": 0.85,
+            "user_confirmed": false,
+            "confirmation_turn_id": null
+          },
+          "provenance_chain": [
+            {
+              "action": "extracted",
+              "source_run_id": "cron_20261130_0200",
+              "source_turn_id": 0,
+              "model": "deepseek-flash",
+              "timestamp": "2026-11-30T18:05:28.856648+00:00"
+            }
+          ],
+          "superseded_by": null,
+          "history": [],
+          "auto_diff": "semantic NN max cosine 0.6510 (对含糊的待你决策零容忍). 区别：该条讲把决策点降维并逐项关闭，本条讲执行授权的粒度边界（可回退本地改动 vs 路由拓扑）。"
         }
       ]
     },
@@ -16903,11 +17035,6 @@
   },
   "history": [
     {
-      "date": "2026-07-25T18:03:35Z",
-      "layers": {},
-      "total_insights": 0
-    },
-    {
       "date": "2026-07-25T18:03:52Z",
       "layers": {
         "1": 7,
@@ -18055,14 +18182,30 @@
         "7": 100
       },
       "total_insights": 551
+    },
+    {
+      "date": "2026-11-30T18:05:28.856648+00:00",
+      "layers": {
+        "1": 100,
+        "2": 100,
+        "3": 100,
+        "4": 100,
+        "5": 100,
+        "6": 50,
+        "7": 100
+      },
+      "total_insights": 555
     }
   ],
   "behavior": {
-    "checked_at": "2026-11-28T18:01:48.250410+00:00",
+    "checked_at": "2026-11-30T18:05:30.575280+00:00",
     "warnings": [],
-    "insight_count": 1
+    "insight_count": 4
   },
   "_last_agent_insights": [
-    "判断「回答是否有效」的标准是可执行性，不是论证完整度：当回复停在架构、选型横比或风险评估层面时，用户不反驳、不解释，而是把最初的问题近乎原样再问一遍——重复提问本身是信号，不是没看懂。判据：同一会话出现与首问几乎同字面的二次提问，就应判定上一轮答错了层级，立刻切换到「去哪点、点什么、先做哪一步」的可执行清单，并给每个入口当次实测的可达状态；继续深化架构讨论只会换来第三次重复。"
+    "变更类请求先做双重审计：依赖面 + 资产存量。用户提「换/改/重建」时第一问是「有啥注意事项」，要的是这次动作会牵动哪些配置、进程、记录（包括容易被漏掉的第三条 DNS 记录、仍跑着旧配置的长驻进程）；当 agent 提议新建凭据或重建组件时，会要求回溯该组件最初配置时的记录，先证明没有可复用的现成资产，再把「以后还会做哪些动作」逐项映射成所需权限，标准是「完备到不需要下一轮再调整」。可迁移判据：变更方案必须先给 ①依赖面清单（含漏点）②本地资产盘点（state / scripts / vault / 历史会话）③能力完备性矩阵，三项缺一即被退回重做。",
+    "新资产的用途验收按层递进：连通性 → IP/身份质量 → 某一个具体业务能不能用，每层都要零成本的可执行验证。到具体业务层会直接问「能不能不买会员就测」，把「验证成本」与「使用价值」分开——只为真实使用付费，不为验证本身付费。判据：回答「能否用作 X」时须给 ①现在能测到哪一层 ②免费验证的边界与止步点 ③剩下那一段必须付费才能补、值多少钱；把「开个会员试试」当默认建议等于没回答。",
+    "用户会把历史上的单次事故当作当前决策的硬约束来使用（「我们就是因为某类 IP 被全禁 TCP 才换了付费 IP」），可接受的回答形态是：先核清证据单位（被封的是一个 IP、一个 /22、还是一整家）、再给反向样本、最后用当前实测收口。判据：这类「上次因此吃过亏」的提问，第一动作是查当时证据覆盖了几个样本，而不是接受段级结论；只说「应该不会重演」或直接附和会被当成没回答。",
+    "「你建议如何」是委托落地、不是索要选项：对可回退的本机改动（脚本改动带备份、状态 flag 一行可重建），用户接受 agent 直接给结论并实施，不要求再等一轮追认；但影响域一旦触及出口、路由或拓扑，即使同样问「建议如何」也要求显式许可。判据：按「可回退性 + 影响域」两级判定——可回退的本地改动直接做并附回退命令，改路由/拓扑必须先问；把两类混成「一律先问」会被视为拖沓，把路由改动当成建议随手做则越界。"
   ]
 }
