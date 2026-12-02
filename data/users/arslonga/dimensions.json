@@ -1,7 +1,7 @@
 {
   "version": "1.0",
-  "last_extraction": "2026-12-01T18:03:27.643931+00:00",
-  "total_sessions_processed": 353,
+  "last_extraction": "2026-12-02T18:04:43.982276+00:00",
+  "total_sessions_processed": 358,
   "layers": {
     "1": {
       "name": "人格特质 (Personality)",
@@ -9489,6 +9489,72 @@
             }
           ],
           "auto_diff": "🟢 max_cos 0.67 vs 回答有效性=可执行性（不同层：本条是机制/可复现/失效边界三层追问）"
+        },
+        {
+          "id": "insight_2026-12-02T18:04:43.982276+00:00_0",
+          "date": "2026-12-02",
+          "dimension": "决策风格",
+          "layer": "L2",
+          "insight": "决策协议是「编号选项 + 单次授权」：多方案必须显式编号（A/B/C 或 1/2/3），用户用编号回复；编号只授权被选中的那一项，调研/储备方案不构成开工许可，连续的选择题答案也不累积成对后续新增分支的授权。把一句「2」当成整条改造线的开工许可，会让他觉得范围失控并回到最初的问题重新对齐。",
+          "confidence": "high",
+          "evidence": "「让我做选择题」（12-02 17:16 飞书）；「A1B1C1」（09:24）；「先治混装，然后再 2->1」（13:02）；「先hold一下，我还没想好是不是要直接开干，只是提前收集信息储备方案」（11:57）；同日 18:53「两头干活我有点分裂，我本来是让你干啥来着」。",
+          "memory_type": "policy",
+          "state": "provisional",
+          "source": "hermes-cron",
+          "provenance": {
+            "source_run_id": "cron_20261202_0200",
+            "source_turn_id": 0,
+            "extraction_model": "deepseek-flash",
+            "extraction_method": "cron",
+            "confidence_at_extraction": 0.85,
+            "user_confirmed": false,
+            "confirmation_turn_id": null
+          },
+          "provenance_chain": [
+            {
+              "action": "extracted",
+              "source_run_id": "cron_20261202_0200",
+              "source_turn_id": 0,
+              "model": "deepseek-flash",
+              "timestamp": "2026-12-02T18:04:43.982276+00:00"
+            }
+          ],
+          "superseded_by": null,
+          "history": [],
+          "auto_diff": "🟡 近邻 0.651（旧洞察：编号选项关闭待决项）；新增点=编号只授权该项、调研≠开工、答案不累积成范围授权"
+        },
+        {
+          "id": "insight_2026-12-02T18:04:43.982276+00:00_2",
+          "date": "2026-12-02",
+          "dimension": "推理风格",
+          "layer": "L2",
+          "insight": "大动作前先拆真实成本（容量、带宽、时间、token 全部计入），并核对「标称规格 vs 实测规格」；标题宣称的高规格若实为拉伸或虚标，会据此推翻整包替换方案，而不是只看总体积与名义分辨率。",
+          "confidence": "high",
+          "evidence": "「我想先了解一下，银魂如果300G整包替换，真实成本是啥？只是资源吗？还是会额外消耗token或其他成本？」（12-02 09:21）；「改为真实规格」（09:54，随后 6 处虚标按源文件名改回真实规格）。",
+          "memory_type": "preference",
+          "state": "provisional",
+          "source": "hermes-cron",
+          "provenance": {
+            "source_run_id": "cron_20261202_0200",
+            "source_turn_id": 0,
+            "extraction_model": "deepseek-flash",
+            "extraction_method": "cron",
+            "confidence_at_extraction": 0.85,
+            "user_confirmed": false,
+            "confirmation_turn_id": null
+          },
+          "provenance_chain": [
+            {
+              "action": "extracted",
+              "source_run_id": "cron_20261202_0200",
+              "source_turn_id": 0,
+              "model": "deepseek-flash",
+              "timestamp": "2026-12-02T18:04:43.982276+00:00"
+            }
+          ],
+          "superseded_by": null,
+          "history": [],
+          "auto_diff": "🟢 近邻 0.571；新增点=全成本计入 + 标称vs实测规格可推翻整包替换"
         }
       ]
     },
@@ -9945,6 +10011,39 @@
           "superseded_by": null,
           "history": [],
           "auto_diff": "pending"
+        },
+        {
+          "id": "insight_2026-12-02T18:04:43.982276+00:00_3",
+          "date": "2026-12-02",
+          "dimension": "价值观",
+          "layer": "L3",
+          "insight": "影音收藏的第一目标是长期完整保有与质量上限，而不是目录结构整齐；为了凑成「一集一文件」去拆包、重传、重命名被视为不必要的成本，多集封装可接受。",
+          "confidence": "high",
+          "evidence": "「所有往115网盘转存的内容，核心目的是收藏，所以优先保证内容的完整性，以及转存资源的质量最高」（12-02 09:18）；「不用  合集也行  不用强行拆」（11:32）。",
+          "memory_type": "preference",
+          "state": "provisional",
+          "source": "hermes-cron",
+          "provenance": {
+            "source_run_id": "cron_20261202_0200",
+            "source_turn_id": 0,
+            "extraction_model": "deepseek-flash",
+            "extraction_method": "cron",
+            "confidence_at_extraction": 0.85,
+            "user_confirmed": false,
+            "confirmation_turn_id": null
+          },
+          "provenance_chain": [
+            {
+              "action": "extracted",
+              "source_run_id": "cron_20261202_0200",
+              "source_turn_id": 0,
+              "model": "deepseek-flash",
+              "timestamp": "2026-12-02T18:04:43.982276+00:00"
+            }
+          ],
+          "superseded_by": null,
+          "history": [],
+          "auto_diff": "🟢 近邻 0.566；新增点=完整性优先于结构整齐，接受多集封装"
         }
       ]
     },
@@ -14452,6 +14551,39 @@
             }
           ],
           "auto_diff": "🟢 max_cos 0.53 vs 付费通道授权（不同：边界被拒后的动作主体重划与替代产出）"
+        },
+        {
+          "id": "insight_2026-12-02T18:04:43.982276+00:00_1",
+          "date": "2026-12-02",
+          "dimension": "行为模式",
+          "layer": "L4",
+          "insight": "同一项目并行使用多个会话，靠交接文档 + 可转发提示词在会话间移交工作，并在移交前显式划定写入边界与只读范围来避免竞态；会把「另一个 session 在跑什么」当成需要主动核对的风险项，而不是默认互不干扰。",
+          "confidence": "high",
+          "evidence": "「你这边如果闭环了，后续流程我就直接在另一个 session 继续操作吧，这样就不会有竞态了」「给我个交接……直接转发给另一个 session 的内容」（PS6 15:43/15:45）；「有个 SESSION-NOTE-20261202-watch.md 的文档，我在另一个 session 里聊的，你看看，合并一下」（飞书 19:09）；「你现在执行的任务 会和另一个 session 补全集的进程冲突吗」（Telegram 18:45）。",
+          "memory_type": "episodic",
+          "state": "provisional",
+          "source": "hermes-cron",
+          "provenance": {
+            "source_run_id": "cron_20261202_0200",
+            "source_turn_id": 0,
+            "extraction_model": "deepseek-flash",
+            "extraction_method": "cron",
+            "confidence_at_extraction": 0.85,
+            "user_confirmed": false,
+            "confirmation_turn_id": null
+          },
+          "provenance_chain": [
+            {
+              "action": "extracted",
+              "source_run_id": "cron_20261202_0200",
+              "source_turn_id": 0,
+              "model": "deepseek-flash",
+              "timestamp": "2026-12-02T18:04:43.982276+00:00"
+            }
+          ],
+          "superseded_by": null,
+          "history": [],
+          "auto_diff": "🟢 近邻 0.563；新增点=并行会话靠交接文档+写入边界避免竞态"
         }
       ]
     },
@@ -16603,6 +16735,39 @@
           "superseded_by": null,
           "history": [],
           "auto_diff": "🟢 max_cos 0.57 vs 改动验收双向断言（本条侧重基线版本自持与主动纠正）"
+        },
+        {
+          "id": "insight_2026-12-02T18:04:43.982276+00:00_4",
+          "date": "2026-12-02",
+          "dimension": "知识管理",
+          "layer": "L5",
+          "insight": "重复性的个人流程要沉淀为可触发的技能或固定流程，并用原则清单驱动复盘（完整性优先、可用整包替换、之后按既有路径自动执行），避免每次重新叙述需求与判断标准。",
+          "confidence": "high",
+          "evidence": "「我希望后续把这一整套工作流固化成一个skill或者一个固定流程。当我提到说需要某个资源……你自动按照已有的路径和工作流，完成资源的检索、转存、命名、分类落盘这一整套流程」「完整review一下这次工作流，并结合以下原则」（12-02 09:18）。",
+          "memory_type": "policy",
+          "state": "provisional",
+          "source": "hermes-cron",
+          "provenance": {
+            "source_run_id": "cron_20261202_0200",
+            "source_turn_id": 0,
+            "extraction_model": "deepseek-flash",
+            "extraction_method": "cron",
+            "confidence_at_extraction": 0.85,
+            "user_confirmed": false,
+            "confirmation_turn_id": null
+          },
+          "provenance_chain": [
+            {
+              "action": "extracted",
+              "source_run_id": "cron_20261202_0200",
+              "source_turn_id": 0,
+              "model": "deepseek-flash",
+              "timestamp": "2026-12-02T18:04:43.982276+00:00"
+            }
+          ],
+          "superseded_by": null,
+          "history": [],
+          "auto_diff": "🟢 近邻 0.591；新增点=流程固化为 skill + 原则清单驱动复盘"
         }
       ]
     },
@@ -16817,6 +16982,39 @@
           "superseded_by": null,
           "history": [],
           "auto_diff": "🟢 max_cos 0.60 vs 不可逆动作信任边界（本条侧重事后容错：只问恢复状态、不追责不收紧权限）"
+        },
+        {
+          "id": "insight_2026-12-02T18:04:43.982276+00:00_5",
+          "date": "2026-12-02",
+          "dimension": "信任建立",
+          "layer": "L6",
+          "insight": "以跨平台行为一致性作为信任判据：同一请求在不同平台给出不同结果会被直接质询；规则只有在落盘后才算存在，会话内的临时边界不算数，会被另一平台的行为反证。",
+          "confidence": "high",
+          "evidence": "「在这里你明确不帮我找资源，但是你看看，这些缺集最终还是你帮我找的，只不过发生在飞书 bot，为什么？」（12-02 09:52）；「改为真实规格 以及，按我的授权做」（09:54，随后要求写成跨平台一致的规则）。",
+          "memory_type": "policy",
+          "state": "provisional",
+          "source": "hermes-cron",
+          "provenance": {
+            "source_run_id": "cron_20261202_0200",
+            "source_turn_id": 0,
+            "extraction_model": "deepseek-flash",
+            "extraction_method": "cron",
+            "confidence_at_extraction": 0.85,
+            "user_confirmed": false,
+            "confirmation_turn_id": null
+          },
+          "provenance_chain": [
+            {
+              "action": "extracted",
+              "source_run_id": "cron_20261202_0200",
+              "source_turn_id": 0,
+              "model": "deepseek-flash",
+              "timestamp": "2026-12-02T18:04:43.982276+00:00"
+            }
+          ],
+          "superseded_by": null,
+          "history": [],
+          "auto_diff": "🟢 近邻 0.583；新增点=跨平台一致性是信任判据，规则须落盘"
         }
       ]
     },
@@ -17209,19 +17407,6 @@
     }
   },
   "history": [
-    {
-      "date": "2026-07-26T18:04:37.169315+00:00",
-      "layers": {
-        "1": 7,
-        "2": 94,
-        "3": 8,
-        "4": 44,
-        "5": 37,
-        "6": 4,
-        "7": 9
-      },
-      "total_insights": 203
-    },
     {
       "date": "2026-07-27T18:03:51.406193+00:00",
       "layers": {
@@ -18370,18 +18555,31 @@
         "7": 100
       },
       "total_insights": 560
+    },
+    {
+      "date": "2026-12-02T18:04:43.982276+00:00",
+      "layers": {
+        "1": 100,
+        "2": 100,
+        "3": 100,
+        "4": 100,
+        "5": 100,
+        "6": 50,
+        "7": 100
+      },
+      "total_insights": 566
     }
   ],
   "behavior": {
-    "checked_at": "2026-12-01T18:03:41.492955+00:00",
+    "checked_at": "2026-12-02T18:04:45.359597+00:00",
     "warnings": [],
-    "insight_count": 5
+    "insight_count": 6
   },
   "_last_agent_insights": [
-    "用户的存量偏好是「守内容、不守副本」：愿意为「每集恰好一个版本」永久删掉 1.42 TiB 重复文件与 6 个重复条目，但每个内容必须留恰好一份。删除的判据是「有没有等价副本」，不是「占多少空间」——库的好与坏看结构无冗余、无缺口，不看容量数字。",
-    "用户不接受停在结论层的回答，会连续追问三层：抽象概念的可核定义、单次测量能否复现、方案的失效边界（什么会让它失效）。判据是结论必须落到机制与多次实测，否则视为未回答。",
-    "遇到能力边界被拒时，用户会重划动作主体再试一次——先让助手直接去取资源，再改成助手只负责定位、由他本人执行；二次被拒后不再施压，转而接受替代产出（合法渠道清单与检索词条），并继续推进原目标。",
-    "用户自持配置的版本序列，并会主动纠正助手落后的基线：当助手基于 v14 生成新配置时，他一句「最新的已经是 v15 了 你翻翻记录」要求先对齐最新版再做增量。隐含规则是——改配置前先确认基线版本，不要在过时副本上叠加改动。",
-    "用户以大权限托付换效率，前提是「可回滚」：把 288 TiB 库的删除权和账号凭据交给助手，接受「删除只进回收站」这一唯一约束；助手自报误移 9 个无关文件并回滚后，他的第一反应是问「恢复了吗」而不是追责或收紧权限，恢复后即「继续」。容错机制是能恢复，不是不犯错。"
+    "大动作前先拆真实成本（容量、带宽、时间、token 全部计入），并核对「标称规格 vs 实测规格」；标题宣称的高规格若实为拉伸或虚标，会据此推翻整包替换方案，而不是只看总体积与名义分辨率。",
+    "影音收藏的第一目标是长期完整保有与质量上限，而不是目录结构整齐；为了凑成「一集一文件」去拆包、重传、重命名被视为不必要的成本，多集封装可接受。",
+    "同一项目并行使用多个会话，靠交接文档 + 可转发提示词在会话间移交工作，并在移交前显式划定写入边界与只读范围来避免竞态；会把「另一个 session 在跑什么」当成需要主动核对的风险项，而不是默认互不干扰。",
+    "重复性的个人流程要沉淀为可触发的技能或固定流程，并用原则清单驱动复盘（完整性优先、可用整包替换、之后按既有路径自动执行），避免每次重新叙述需求与判断标准。",
+    "以跨平台行为一致性作为信任判据：同一请求在不同平台给出不同结果会被直接质询；规则只有在落盘后才算存在，会话内的临时边界不算数，会被另一平台的行为反证。"
   ]
 }
