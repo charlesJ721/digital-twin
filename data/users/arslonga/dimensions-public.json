@@ -1,19 +1,19 @@
 {
   "version": "1.0",
-  "last_extraction": "2026-12-04T18:02:27.235844+00:00",
-  "total_sessions_processed": 361,
+  "last_extraction": "2026-12-05T18:02:47.136113+00:00",
+  "total_sessions_processed": 362,
   "layers": {
     "1": {
       "name": "人格特质 (Personality)",
       "fill_rate": 100,
       "status": "partial",
-      "insight_count": 15
+      "insight_count": 16
     },
     "2": {
       "name": "认知架构 (Cognitive Architecture)",
       "fill_rate": 100,
       "status": "partial",
-      "insight_count": 300
+      "insight_count": 302
     },
     "3": {
       "name": "价值观与信念 (Values & Beliefs)",
@@ -25,7 +25,7 @@
       "name": "行为模式 (Behavioral Patterns)",
       "fill_rate": 100,
       "status": "partial",
-      "insight_count": 148
+      "insight_count": 149
     },
     "5": {
       "name": "知识结构 (Knowledge Structure)",
@@ -47,19 +47,6 @@
     }
   },
   "history": [
-    {
-      "date": "2026-08-02T18:03:30.021734+00:00",
-      "layers": {
-        "1": 80,
-        "2": 100,
-        "3": 90,
-        "4": 100,
-        "5": 100,
-        "6": 50,
-        "7": 100
-      },
-      "total_insights": 229
-    },
     {
       "date": "2026-08-03T18:04:17.108690+00:00",
       "layers": {
@@ -1208,6 +1195,19 @@
         "7": 100
       },
       "total_insights": 574
+    },
+    {
+      "date": "2026-12-05T18:02:47.136113+00:00",
+      "layers": {
+        "1": 100,
+        "2": 100,
+        "3": 100,
+        "4": 100,
+        "5": 100,
+        "6": 50,
+        "7": 100
+      },
+      "total_insights": 578
     }
   ]
 }

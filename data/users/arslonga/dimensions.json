@@ -1,7 +1,7 @@
 {
   "version": "1.0",
-  "last_extraction": "2026-12-04T18:02:27.235844+00:00",
-  "total_sessions_processed": 361,
+  "last_extraction": "2026-12-05T18:02:47.136113+00:00",
+  "total_sessions_processed": 362,
   "layers": {
     "1": {
       "name": "人格特质 (Personality)",
@@ -406,6 +406,38 @@
           "superseded_by": null,
           "history": [],
           "auto_diff": "🟢 max_cos=0.593 (nearest: 重复流程沉淀为技能/固定流程); Gate5 no conflict"
+        },
+        {
+          "id": "insight_2026-12-05T18:02:47.136113+00:00_1",
+          "date": "2026-12-05",
+          "dimension": "动机结构",
+          "layer": "L1",
+          "insight": "「能用」不等于「好用」：单次跑通、峰值达标只是中间态，交付的完成线划在持续稳定。白天看到起播峰值就收工的场景，他会在真实使用时段带着体验回来重开问题（「我正在播放 但是很卡顿 为啥」），把峰值结论打回重做。判据：播放/连接类结论必须区分单次峰值与持续吞吐，并直接给出「需求 vs 可用」的余量；只报峰值等于把返工留给下一轮。",
+          "confidence": "high",
+          "evidence": "上午实测「起播峰值 36 Mbps、tun0 16.5 Mbps」即判定播放成功；20:35 用户回「我正在播放 但是很卡顿 为啥」，当晚重测片源 8.1 Mbps vs 持续 7.8 Mbps。",
+          "memory_type": "preference",
+          "state": "provisional",
+          "source": "hermes-cron",
+          "provenance": {
+            "source_run_id": "cron_20261205_0200",
+            "source_turn_id": 0,
+            "extraction_model": "deepseek-flash",
+            "extraction_method": "cron",
+            "confidence_at_extraction": 0.85,
+            "user_confirmed": false,
+            "confirmation_turn_id": null
+          },
+          "provenance_chain": [
+            {
+              "action": "extracted",
+              "source_run_id": "cron_20261205_0200",
+              "source_turn_id": 0,
+              "model": "deepseek-flash",
+              "timestamp": "2026-12-05T18:02:47.136113+00:00"
+            }
+          ],
+          "superseded_by": null,
+          "history": []
         }
       ]
     },
@@ -9687,6 +9719,70 @@
           "superseded_by": null,
           "history": [],
           "auto_diff": "🟢 max cosine 0.565（最近邻为 SFA 跨端配置差异审计，非同一命题）；无重复、无矛盾"
+        },
+        {
+          "id": "insight_2026-12-05T18:02:47.136113+00:00_2",
+          "date": "2026-12-05",
+          "dimension": "决策风格",
+          "layer": "L2",
+          "insight": "准入清单优先于功能排名：官方渠道明确列出白名单时，不在名单里的客户端即使体验更好也不装——宁可暂时停在「已装但用不了」，也不从第三方站点取包。可迁移判据：来源可信度是入场闸门，渠道不合规时功能优劣不参与比较；要绕过闸门，必须由他本人提供官方分发物（他直接把官方频道里的 v7a 安装包发过来）才继续推进。",
+          "confidence": "high",
+          "evidence": "官方 wiki：「本站启用客户端白名单…非白名单连接会触发封禁」；助手原话「我不敢拿第三方站点的包往你电视上安装」；随后用户自行从官方频道取到 Yamby armeabi-v7a 包并直接发来安装。",
+          "memory_type": "policy",
+          "state": "provisional",
+          "source": "hermes-cron",
+          "provenance": {
+            "source_run_id": "cron_20261205_0200",
+            "source_turn_id": 0,
+            "extraction_model": "deepseek-flash",
+            "extraction_method": "cron",
+            "confidence_at_extraction": 0.85,
+            "user_confirmed": false,
+            "confirmation_turn_id": null
+          },
+          "provenance_chain": [
+            {
+              "action": "extracted",
+              "source_run_id": "cron_20261205_0200",
+              "source_turn_id": 0,
+              "model": "deepseek-flash",
+              "timestamp": "2026-12-05T18:02:47.136113+00:00"
+            }
+          ],
+          "superseded_by": null,
+          "history": []
+        },
+        {
+          "id": "insight_2026-12-05T18:02:47.136113+00:00_3",
+          "date": "2026-12-05",
+          "dimension": "推理风格",
+          "layer": "L2",
+          "insight": "他把助手先前给出的技术结论记账，并在后续用它做一致性复核：出现表观矛盾时直接点名质问（「你是不是之前说 mac 本地的 adb 不能用来着」）。可接受的处理不是认错也不是辩护，而是把「当时的实测依据」与「现在的对照结果」分开列出，并说明两者为何能同时成立（两个版本共用同一个 adb server）。判据：同一会话里前后断言必须可逐条对账；语境变了要主动标注旧结论的适用范围，不要等被点名。",
+          "confidence": "medium",
+          "evidence": "用户 11:04「你是不是之前说 mac 本地的 abd 不能用来着 卸载了吗」；助手给出当时依据（37.0.1 的 adb devices 挂死 + usb_osx.cpp:168 e00002be）与现在对照（两版本都连到同一个由 37.0.3 起的 server，均 0.0 秒返回），并承认「我当时应当加上这个对照再下结论」。",
+          "memory_type": "policy",
+          "state": "provisional",
+          "source": "hermes-cron",
+          "provenance": {
+            "source_run_id": "cron_20261205_0200",
+            "source_turn_id": 0,
+            "extraction_model": "deepseek-flash",
+            "extraction_method": "cron",
+            "confidence_at_extraction": 0.85,
+            "user_confirmed": false,
+            "confirmation_turn_id": null
+          },
+          "provenance_chain": [
+            {
+              "action": "extracted",
+              "source_run_id": "cron_20261205_0200",
+              "source_turn_id": 0,
+              "model": "deepseek-flash",
+              "timestamp": "2026-12-05T18:02:47.136113+00:00"
+            }
+          ],
+          "superseded_by": null,
+          "history": []
         }
       ]
     },
@@ -14815,6 +14911,38 @@
           "superseded_by": null,
           "history": [],
           "auto_diff": "🟡 max_cos=0.632 (nearest: 大动作收尾的分层遗留审计); 本条新增物理残留计数这一验收维度; Gate5 no conflict"
+        },
+        {
+          "id": "insight_2026-12-05T18:02:47.136113+00:00_0",
+          "date": "2026-12-05",
+          "dimension": "行为模式",
+          "layer": "L4",
+          "insight": "远程操控他人设备时，权限按「屏幕可见性」切成两层：安装、导入、清理、探针验证这类在他看着屏幕时不会突然改变画面的动作，可以直接做完；而一切会立刻改变眼前状态的触发动作（连上代理、点播放、提交表单）必须由他本人在现场按下去。授权信令因此压到一两个字（「批准」「卸」），但每个可见动作都保留独立否决权。判据：替他在设备上动作前先问这一步会不会在他眼前产生突变；会，就把最后一下留给他，并把「为什么我不按」讲明。",
+          "confidence": "high",
+          "evidence": "助手原话：「我故意没替你按——一按电视所有流量立刻切换，你正在看什么会被打断」；此后用户依次只回「点不到确定」「点播放了」「批准」「卸」，每个可见状态变化都由他亲手触发。",
+          "memory_type": "preference",
+          "state": "provisional",
+          "source": "hermes-cron",
+          "provenance": {
+            "source_run_id": "cron_20261205_0200",
+            "source_turn_id": 0,
+            "extraction_model": "deepseek-flash",
+            "extraction_method": "cron",
+            "confidence_at_extraction": 0.85,
+            "user_confirmed": false,
+            "confirmation_turn_id": null
+          },
+          "provenance_chain": [
+            {
+              "action": "extracted",
+              "source_run_id": "cron_20261205_0200",
+              "source_turn_id": 0,
+              "model": "deepseek-flash",
+              "timestamp": "2026-12-05T18:02:47.136113+00:00"
+            }
+          ],
+          "superseded_by": null,
+          "history": []
         }
       ]
     },
@@ -17672,19 +17800,6 @@
   },
   "history": [
     {
-      "date": "2026-08-02T18:03:30.021734+00:00",
-      "layers": {
-        "1": 80,
-        "2": 100,
-        "3": 90,
-        "4": 100,
-        "5": 100,
-        "6": 50,
-        "7": 100
-      },
-      "total_insights": 229
-    },
-    {
       "date": "2026-08-03T18:04:17.108690+00:00",
       "layers": {
         "1": 9,
@@ -18832,15 +18947,30 @@
         "7": 100
       },
       "total_insights": 574
+    },
+    {
+      "date": "2026-12-05T18:02:47.136113+00:00",
+      "layers": {
+        "1": 100,
+        "2": 100,
+        "3": 100,
+        "4": 100,
+        "5": 100,
+        "6": 50,
+        "7": 100
+      },
+      "total_insights": 578
     }
   ],
   "behavior": {
-    "checked_at": "2026-12-04T18:02:28.520449+00:00",
+    "checked_at": "2026-12-05T18:02:48.501591+00:00",
     "warnings": [],
-    "insight_count": 2
+    "insight_count": 4
   },
   "_last_agent_insights": [
-    "选择终端设备上的工具时，优化目标是「日常操作成本」而不是「复用现成配置」：明确把电视端的配置与操作便利排在第一位，接受放弃现成的 SFA JSON（分组与规则需重建），只为让开、关、换节点都能在遥控器上完成。可迁移判据：一次性搭建成本可付，重复性手工操作不可付；已有配置资产是手段，不是路径依赖。",
-    "人文类非虚构的准入线是「不是编的」：索取历史全史书单时直接排除虚构/架空作品，把史实性与整体时间线覆盖放在可读性之前。推荐这类读物时，需要给出作者学术背景与叙事覆盖边界，而不是只给畅销榜或文笔评价。"
+    "「能用」不等于「好用」：单次跑通、峰值达标只是中间态，交付的完成线划在持续稳定。白天看到起播峰值就收工的场景，他会在真实使用时段带着体验回来重开问题（「我正在播放 但是很卡顿 为啥」），把峰值结论打回重做。判据：播放/连接类结论必须区分单次峰值与持续吞吐，并直接给出「需求 vs 可用」的余量；只报峰值等于把返工留给下一轮。",
+    "准入清单优先于功能排名：官方渠道明确列出白名单时，不在名单里的客户端即使体验更好也不装——宁可暂时停在「已装但用不了」，也不从第三方站点取包。可迁移判据：来源可信度是入场闸门，渠道不合规时功能优劣不参与比较；要绕过闸门，必须由他本人提供官方分发物（他直接把官方频道里的 v7a 安装包发过来）才继续推进。",
+    "他把助手先前给出的技术结论记账，并在后续用它做一致性复核：出现表观矛盾时直接点名质问（「你是不是之前说 mac 本地的 adb 不能用来着」）。可接受的处理不是认错也不是辩护，而是把「当时的实测依据」与「现在的对照结果」分开列出，并说明两者为何能同时成立（两个版本共用同一个 adb server）。判据：同一会话里前后断言必须可逐条对账；语境变了要主动标注旧结论的适用范围，不要等被点名。",
+    "远程操控他人设备时，权限按「屏幕可见性」切成两层：安装、导入、清理、探针验证这类在他看着屏幕时不会突然改变画面的动作，可以直接做完；而一切会立刻改变眼前状态的触发动作（连上代理、点播放、提交表单）必须由他本人在现场按下去。授权信令因此压到一两个字（「批准」「卸」），但每个可见动作都保留独立否决权。判据：替他在设备上动作前先问这一步会不会在他眼前产生突变；会，就把最后一下留给他，并把「为什么我不按」讲明。"
   ]
 }
