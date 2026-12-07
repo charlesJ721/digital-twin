@@ -1,7 +1,7 @@
 {
   "version": "1.0",
-  "last_extraction": "2026-12-06T18:03:27.572486+00:00",
-  "total_sessions_processed": 365,
+  "last_extraction": "2026-12-07T18:03:44.092431+00:00",
+  "total_sessions_processed": 368,
   "layers": {
     "1": {
       "name": "人格特质 (Personality)",
@@ -9849,6 +9849,72 @@
           "superseded_by": null,
           "history": [],
           "auto_diff": "🟡 max_cos=0.5821（最近邻：主端变更后主动审计下游漂移，仅共享『核对前提』语汇）。与 2026-11-17「环境档案被当作默认前提、开答前先检索记录」为同一档案纪律的另一半：11-17 要求『要用记录』，本条要求『记录要核时效与归属』，不构成矛盾。"
+        },
+        {
+          "id": "insight_2026-12-07T18:03:44.092431+00:00_0",
+          "date": "2026-12-07",
+          "dimension": "决策风格",
+          "layer": "L2",
+          "insight": "成本问题的第一动作是校准量具，而不是比价：评估「要不要换模型 / 要不要精简 VPS」时，先把自身真实用量拉出来（30 天 DeepSeek token 台账、OpenRouter 余额、三台 VPS 的 eth0 累计流量），并把「计量本身准不准」当成独立问题——发现内置成本估算把全部调用按谷时单价算、系统性低估 37% 后，先修计价模块并做硬币级复核，再谈优化；不可优化项显性划出（峰时消费全部来自工作时段，「这块挪不动」）。可迁移判据：成本结论必须同时给出「自身实测用量 + 计量误差 + 不可动部分」，缺一项的省钱方案不算数；但校准不等于监工，他不为成本漂移养常驻任务（「成本cron不用」）。",
+          "confidence": "high",
+          "evidence": "「帮我算算成本账，按照最近1个月的使用情况，看看我deepseek的token开销，再对比6.2 sol的成本」；「看看我的openrouter的credit余额」；「再帮我看看我的vps流量消耗情况以及主要场景，帮我评估一下要不要精简配置」；agent 报「内置成本估算把账单低估了约 36%」后回「可以 落地」；对成本摘要 cron 提议回「成本cron不用」",
+          "memory_type": "preference",
+          "state": "provisional",
+          "source": "hermes-cron",
+          "provenance": {
+            "source_run_id": "cron_20261207_0200",
+            "source_turn_id": 0,
+            "extraction_model": "deepseek-flash",
+            "extraction_method": "cron",
+            "confidence_at_extraction": 0.85,
+            "user_confirmed": false,
+            "confirmation_turn_id": null
+          },
+          "provenance_chain": [
+            {
+              "action": "extracted",
+              "source_run_id": "cron_20261207_0200",
+              "source_turn_id": 0,
+              "model": "deepseek-flash",
+              "timestamp": "2026-12-07T18:03:44.092431+00:00"
+            }
+          ],
+          "superseded_by": null,
+          "history": [],
+          "auto_diff": "🟢 max cosine 0.6385 vs 2026-07-18 TCO insight（embedding LIVE，Gate5 0 findings）"
+        },
+        {
+          "id": "insight_2026-12-07T18:03:44.092431+00:00_1",
+          "date": "2026-12-07",
+          "dimension": "推理风格",
+          "layer": "L2",
+          "insight": "新情报必须回填到现役决策上，按槽位裁决「动/不动」：拿到一天的新市场数据后，问题被连续收敛成「当前最适配的 agent+harness 依然是 hermes？」「模型怎么说，还需要动吗」「要不要精简 VPS」——三问同形，要的不是能力排名，而是对每个在役组件给出改或不改的裁决，且「零改动」是合格答案（答「不用动。零改动」后话题直接推进到下一个槽位）。可迁移判据：评估新方案必须回答「它相对现役配置改了哪一项、代价是什么」，只列新东西的好处而不回填现役结论，等于没回答。",
+          "confidence": "high",
+          "evidence": "「再继续agent的话题，所以你基于最新的市场和产品判断，当前最适配的agent+harness依然是hermes？」；「模型怎么说，还需要动吗」→ agent 答「不用动。零改动。」；「再帮我看看我的vps流量消耗情况以及主要场景，帮我评估一下要不要精简配置」",
+          "memory_type": "policy",
+          "state": "provisional",
+          "source": "hermes-cron",
+          "provenance": {
+            "source_run_id": "cron_20261207_0200",
+            "source_turn_id": 0,
+            "extraction_model": "deepseek-flash",
+            "extraction_method": "cron",
+            "confidence_at_extraction": 0.85,
+            "user_confirmed": false,
+            "confirmation_turn_id": null
+          },
+          "provenance_chain": [
+            {
+              "action": "extracted",
+              "source_run_id": "cron_20261207_0200",
+              "source_turn_id": 0,
+              "model": "deepseek-flash",
+              "timestamp": "2026-12-07T18:03:44.092431+00:00"
+            }
+          ],
+          "superseded_by": null,
+          "history": [],
+          "auto_diff": "🟢 max cosine 0.5977 vs 变更类请求双重审计 insight（无冲突）"
         }
       ]
     },
@@ -17259,6 +17325,39 @@
           "superseded_by": null,
           "history": [],
           "auto_diff": "🟢 max cosine 0.521（最近邻为通用「历史真实性/引用核对」类洞察，非同一命题）；无重复、无矛盾"
+        },
+        {
+          "id": "insight_2026-12-07T18:03:44.092431+00:00_2",
+          "date": "2026-12-07",
+          "dimension": "知识结构",
+          "layer": "L5",
+          "insight": "文化引用类请求的验收物是「能直接拿出去用的成品」，不是考据完整性：找「接受不完美」的拉丁格言时连续三轮收窄（往 carpe diem 这类方向找 → 我不需要残缺即美的审美定义，我只是想找一句短句），最后以「感觉不太出名呢」否掉语义最精确但冷门的贺拉斯句，转向德尔斐铭文的拉丁版 Ne quid nimis。可迁移判据：给引文/格言先问用途（刻字、签名、说服谁），按受众识别度排序并显式标注语义偏移量；「精确但冷门」会被判为不好用，「有名但略偏」可接受。",
+          "confidence": "medium",
+          "evidence": "「有没有接受残缺接受不完美差不多意思的拉丁语格言」；「但是我感觉应该有接受不完美相关的吧，往carpe diem、ars longa vita brevis这一类方向找」；「我不需要残缺即美的审美定义，我只是想找一句短句，能表达不必万事追求完美，残缺是常态这种活在当下的感受」；「感觉不太出名呢」",
+          "memory_type": "preference",
+          "state": "provisional",
+          "source": "hermes-cron",
+          "provenance": {
+            "source_run_id": "cron_20261207_0200",
+            "source_turn_id": 0,
+            "extraction_model": "deepseek-flash",
+            "extraction_method": "cron",
+            "confidence_at_extraction": 0.85,
+            "user_confirmed": false,
+            "confirmation_turn_id": null
+          },
+          "provenance_chain": [
+            {
+              "action": "extracted",
+              "source_run_id": "cron_20261207_0200",
+              "source_turn_id": 0,
+              "model": "deepseek-flash",
+              "timestamp": "2026-12-07T18:03:44.092431+00:00"
+            }
+          ],
+          "superseded_by": null,
+          "history": [],
+          "auto_diff": "🟢 max cosine 0.4701 vs 最终版验收标准 insight（无冲突）"
         }
       ]
     },
@@ -17898,19 +17997,6 @@
     }
   },
   "history": [
-    {
-      "date": "2026-08-05T18:04:00.822969+00:00",
-      "layers": {
-        "1": 9,
-        "2": 112,
-        "3": 9,
-        "4": 50,
-        "5": 41,
-        "6": 4,
-        "7": 12
-      },
-      "total_insights": 237
-    },
     {
       "date": "2026-08-06T18:03:24.692650+00:00",
       "layers": {},
@@ -19059,16 +19145,29 @@
         "7": 100
       },
       "total_insights": 581
+    },
+    {
+      "date": "2026-12-07T18:03:44.092431+00:00",
+      "layers": {
+        "1": 100,
+        "2": 100,
+        "3": 100,
+        "4": 100,
+        "5": 100,
+        "6": 50,
+        "7": 100
+      },
+      "total_insights": 584
     }
   ],
   "behavior": {
-    "checked_at": "2026-12-06T18:03:29.133904+00:00",
+    "checked_at": "2026-12-07T18:03:45.806214+00:00",
     "warnings": [],
     "insight_count": 3
   },
   "_last_agent_insights": [
-    "完整性的定价按层分开：内容层（不缺片、不重复）是硬约束，展示层（剧照、分集简介这类装饰性元数据）必须先说清收益落在哪个操作动作上才值得投入。判断信号是主动问「有必要吗」「收益是啥」——回答必须落到具体使用动作（翻列表、按简介选集、按集名搜索），并给出「若用法是继续观看，收益接近零」的反向分支。用『看起来更完整』来论证批量任务，会被判定为没有回答收益问题。",
-    "环境前提要带时效与地点标签：旧档案不能直接拿来解释当下。用异地网络的历史记录去解释当前播放问题，会被当场点名打断。可迁移判据：引用出口、网段、设备位置、客户端版本之前，先核对它属于哪个地点、哪台设备、哪条线路，并在回答里标明依据的时间点；拿过期快照当现状属于判断错误，不是信息陈旧。",
-    "扩权的触发器是端到端实测，不是方案说服力：试点阶段只批小范围，等真实数据跑出来（目标码率、实时率、代理流量归零都可核），一句「充分给你授权」就把范围放到全量。反向也稳定：手工步骤被工具摩擦卡住时，他不反复试错，直接把执行通道整体改派给助手（改走 adb 代操作）。判据：编号选择只放行单项，明说「充分授权/全权」才是整线授权，且这种请求应发生在可复现实测之后；只靠论证请求全量授权不会得到。"
+    "成本问题的第一动作是校准量具，而不是比价：评估「要不要换模型 / 要不要精简 VPS」时，先把自身真实用量拉出来（30 天 DeepSeek token 台账、OpenRouter 余额、三台 VPS 的 eth0 累计流量），并把「计量本身准不准」当成独立问题——发现内置成本估算把全部调用按谷时单价算、系统性低估 37% 后，先修计价模块并做硬币级复核，再谈优化；不可优化项显性划出（峰时消费全部来自工作时段，「这块挪不动」）。可迁移判据：成本结论必须同时给出「自身实测用量 + 计量误差 + 不可动部分」，缺一项的省钱方案不算数；但校准不等于监工，他不为成本漂移养常驻任务（「成本cron不用」）。",
+    "新情报必须回填到现役决策上，按槽位裁决「动/不动」：拿到一天的新市场数据后，问题被连续收敛成「当前最适配的 agent+harness 依然是 hermes？」「模型怎么说，还需要动吗」「要不要精简 VPS」——三问同形，要的不是能力排名，而是对每个在役组件给出改或不改的裁决，且「零改动」是合格答案（答「不用动。零改动」后话题直接推进到下一个槽位）。可迁移判据：评估新方案必须回答「它相对现役配置改了哪一项、代价是什么」，只列新东西的好处而不回填现役结论，等于没回答。",
+    "文化引用类请求的验收物是「能直接拿出去用的成品」，不是考据完整性：找「接受不完美」的拉丁格言时连续三轮收窄（往 carpe diem 这类方向找 → 我不需要残缺即美的审美定义，我只是想找一句短句），最后以「感觉不太出名呢」否掉语义最精确但冷门的贺拉斯句，转向德尔斐铭文的拉丁版 Ne quid nimis。可迁移判据：给引文/格言先问用途（刻字、签名、说服谁），按受众识别度排序并显式标注语义偏移量；「精确但冷门」会被判为不好用，「有名但略偏」可接受。"
   ]
 }
