@@ -1,7 +1,7 @@
 {
   "version": "1.0",
-  "last_extraction": "2026-12-07T18:03:44.092431+00:00",
-  "total_sessions_processed": 368,
+  "last_extraction": "2026-12-08T18:02:10.426979+00:00",
+  "total_sessions_processed": 371,
   "layers": {
     "1": {
       "name": "人格特质 (Personality)",
@@ -9915,6 +9915,72 @@
           "superseded_by": null,
           "history": [],
           "auto_diff": "🟢 max cosine 0.5977 vs 变更类请求双重审计 insight（无冲突）"
+        },
+        {
+          "id": "insight_2026-12-08T18:02:10.426979+00:00_0",
+          "date": "2026-12-08",
+          "dimension": "决策风格",
+          "layer": "L2",
+          "insight": "副业/机会筛选从「存量资产盘点」起步，而不是从赛道热度起步：提出副业诉求的同一条消息里就把自身可复用资产一并摊开（职业身份、已装修完的房、养的宠物、每周可投入产能），并要求后续分析围绕这些既有资产展开。可迁移判据：这类提问的合格交付不是「什么副业赚钱」的排名，而是「哪些赛道能复用我已有的身份/资产/时间预算」，并把需要另一套能力（囤货、清关、买手）的选项直接判死，而不是给个凑数位置。",
+          "confidence": "high",
+          "evidence": "「我是互联网从业人员，产品经理，现在想倒腾一下副业，比如小红书博主（家居赛道，新房刚装修好）」；紧接着一轮把参数补齐：「北京 119四室两厅两卫 装修总预算40w+ 有宠物 每周1条」",
+          "memory_type": "preference",
+          "state": "provisional",
+          "source": "hermes-cron",
+          "provenance": {
+            "source_run_id": "cron_20261208_0200",
+            "source_turn_id": 0,
+            "extraction_model": "deepseek-flash",
+            "extraction_method": "cron",
+            "confidence_at_extraction": 0.85,
+            "user_confirmed": false,
+            "confirmation_turn_id": null
+          },
+          "provenance_chain": [
+            {
+              "action": "extracted",
+              "source_run_id": "cron_20261208_0200",
+              "source_turn_id": 0,
+              "model": "deepseek-flash",
+              "timestamp": "2026-12-08T18:02:10.426979+00:00"
+            }
+          ],
+          "superseded_by": null,
+          "history": [],
+          "auto_diff": "preflight max_cos=0.5632 vs 「对既有资产问的是能力档位而不是二值可用性」; Gate5 0 findings"
+        },
+        {
+          "id": "insight_2026-12-08T18:02:10.426979+00:00_1",
+          "date": "2026-12-08",
+          "dimension": "推理风格",
+          "layer": "L2",
+          "insight": "财务问题不让单个总数收口，而是沿现金流链条逐层下压：税后月薪 → 扣掉固定负债后的现金缺口 → 可存款基准 → 月度预算上限 → 多年收入结构，每一问都把上一问的输出当作下一问的输入。可迁移判据：报出到手数字只是起点，接着必须回答「还完贷还剩多少现金、按什么标准存钱、按哪个上限花钱」；只给税前/总包等于没回答。",
+          "confidence": "high",
+          "evidence": "同一会话 15 分钟内连续 8 轮：「帮我推算…每个月的预计税后、全年12个月累计税后以及年终奖到手」→「专项附加我有房贷」→「房贷每个月商贷部分1.25w，公积金贷款部分5.5k…我每个月还需要从现金里付多少房贷？」→「扣除房贷之后，给我到手工资月、年、奖金」→「在北京生活…存款预期可以按多少统计？」→「按6000/月的预算上限呢」→「如果按照两个年终奖区间推算呢」",
+          "memory_type": "preference",
+          "state": "provisional",
+          "source": "hermes-cron",
+          "provenance": {
+            "source_run_id": "cron_20261208_0200",
+            "source_turn_id": 0,
+            "extraction_model": "deepseek-flash",
+            "extraction_method": "cron",
+            "confidence_at_extraction": 0.85,
+            "user_confirmed": false,
+            "confirmation_turn_id": null
+          },
+          "provenance_chain": [
+            {
+              "action": "extracted",
+              "source_run_id": "cron_20261208_0200",
+              "source_turn_id": 0,
+              "model": "deepseek-flash",
+              "timestamp": "2026-12-08T18:02:10.426979+00:00"
+            }
+          ],
+          "superseded_by": null,
+          "history": [],
+          "auto_diff": "preflight max_cos=0.6211 vs 「事实消费呈固定三段式且顺序不可省略」; Gate5 0 findings"
         }
       ]
     },
@@ -15108,6 +15174,39 @@
           "superseded_by": null,
           "history": [],
           "auto_diff": "🟡 max_cos=0.6623（最近邻：分词级授权信号/授权强度绑定动词，同属授权主题但轴不同——那些条分配『用什么信令委托什么』，本条解释『何时扩到全量』）。与 2026-12-02「编号选项+单次授权」互补：那条约束编号不累积成整线授权，本条给出整线授权的唯一信令与前置证据条件。"
+        },
+        {
+          "id": "insight_2026-12-08T18:02:10.426979+00:00_3",
+          "date": "2026-12-08",
+          "dimension": "行为模式",
+          "layer": "L4",
+          "insight": "护栏与规则的密度按「使用者身份 × 出错代价」分级，不默认全套工程化：给自己或基础设施用的东西愿意上测试、定期审计与风险分层；场景一旦换成家人日常使用，测试、审计 cron、白名单、风险表被整批撤掉，只留最小可用的三步。可迁移判据：交付前先判断谁在用、错了会怎样；低风险家用场景的正确答案是删规则，对纸面承诺用反问表达不信任，而不是补更多保障。",
+          "confidence": "high",
+          "evidence": "「我是不是可以拉个飞书群，你在群里响应其他人消息能行不，我授权」→ 助手给出含测试/审计/白名单/两档风险表的方案后，用户回「你确定你能做到这么多？」→「拉的是家人，没那么多规则」；方案随后压缩为建群→加机器人→@它一句话",
+          "memory_type": "policy",
+          "state": "provisional",
+          "source": "hermes-cron",
+          "provenance": {
+            "source_run_id": "cron_20261208_0200",
+            "source_turn_id": 0,
+            "extraction_model": "deepseek-flash",
+            "extraction_method": "cron",
+            "confidence_at_extraction": 0.85,
+            "user_confirmed": false,
+            "confirmation_turn_id": null
+          },
+          "provenance_chain": [
+            {
+              "action": "extracted",
+              "source_run_id": "cron_20261208_0200",
+              "source_turn_id": 0,
+              "model": "deepseek-flash",
+              "timestamp": "2026-12-08T18:02:10.426979+00:00"
+            }
+          ],
+          "superseded_by": null,
+          "history": [],
+          "auto_diff": "preflight max_cos=0.6094 vs 「变更类请求先做双重审计」; Gate5 0 findings"
         }
       ]
     },
@@ -17358,6 +17457,72 @@
           "superseded_by": null,
           "history": [],
           "auto_diff": "🟢 max cosine 0.4701 vs 最终版验收标准 insight（无冲突）"
+        },
+        {
+          "id": "insight_2026-12-08T18:02:10.426979+00:00_2",
+          "date": "2026-12-08",
+          "dimension": "知识结构",
+          "layer": "L5",
+          "insight": "装修复盘以「因果链」交付，不以情绪或结论交付：每个后悔项都拆成「开发商预埋的前置条件 → 因此产生的硬约束 → 当时的补救方案 → 未消除的残余代价」，可外部核查的事实（品牌、色号、参数）主动标给助手去查，不凭印象自行给数。可迁移判据：这种复盘的价值在于约束条件与代价清单能直接转成选题/避坑清单；只听到「后悔了」算无效输入。",
+          "confidence": "high",
+          "evidence": "对 7 个追问逐条作答：「水路改造为什么后悔---开发商精装修水路从入户门地板下直接分了，导致厨房没有总水路…最终方案是从管道井引了一根主水管到厨房才安装了全屋净水，且室内水压变得有点小」；「全屋智能为什么后悔---开发商自带全屋智能…封闭协议，无法拓展米家、homekit…导致两套智能并行」；「墙漆品牌 + 色号 + 可擦洗等级---佐敦1875…关联信息你直接去找」",
+          "memory_type": "preference",
+          "state": "provisional",
+          "source": "hermes-cron",
+          "provenance": {
+            "source_run_id": "cron_20261208_0200",
+            "source_turn_id": 0,
+            "extraction_model": "deepseek-flash",
+            "extraction_method": "cron",
+            "confidence_at_extraction": 0.85,
+            "user_confirmed": false,
+            "confirmation_turn_id": null
+          },
+          "provenance_chain": [
+            {
+              "action": "extracted",
+              "source_run_id": "cron_20261208_0200",
+              "source_turn_id": 0,
+              "model": "deepseek-flash",
+              "timestamp": "2026-12-08T18:02:10.426979+00:00"
+            }
+          ],
+          "superseded_by": null,
+          "history": [],
+          "auto_diff": "preflight max_cos=0.6506 vs 「区分判据辩论与可执行结论」; Gate5 0 findings"
+        },
+        {
+          "id": "insight_2026-12-08T18:02:10.426979+00:00_5",
+          "date": "2026-12-08",
+          "dimension": "知识结构",
+          "layer": "L5",
+          "insight": "同一话题的成果被要求跨会话可再取用：在另一个（群）会话里开口就是让助手把当日聊过的某主题内容「整理输出」，默认工作跨上下文完成，交付物是可直接拿去用的整理稿，而不是自己复述或让助手重做一遍研究。可迁移判据：研究/咨询类产出应落在可检索的持久载体上，使后续任意会话都能「整理输出」而非「重新研究」。",
+          "confidence": "medium",
+          "evidence": "家庭群会话原文：「在吗」→「把今天我们聊的小红书相关内容，整理输出一下」；助手检索到当天 DM 会话并读取已落盘的 skill 后输出整理稿，未重新做检索",
+          "memory_type": "preference",
+          "state": "provisional",
+          "source": "hermes-cron",
+          "provenance": {
+            "source_run_id": "cron_20261208_0200",
+            "source_turn_id": 0,
+            "extraction_model": "deepseek-flash",
+            "extraction_method": "cron",
+            "confidence_at_extraction": 0.85,
+            "user_confirmed": false,
+            "confirmation_turn_id": null
+          },
+          "provenance_chain": [
+            {
+              "action": "extracted",
+              "source_run_id": "cron_20261208_0200",
+              "source_turn_id": 0,
+              "model": "deepseek-flash",
+              "timestamp": "2026-12-08T18:02:10.426979+00:00"
+            }
+          ],
+          "superseded_by": null,
+          "history": [],
+          "auto_diff": "preflight max_cos=0.6154 vs 「被外部事件打断的线索会排队回收」; Gate5 0 findings"
         }
       ]
     },
@@ -17605,6 +17770,39 @@
           "superseded_by": null,
           "history": [],
           "auto_diff": "🟢 近邻 0.583；新增点=跨平台一致性是信任判据，规则须落盘"
+        },
+        {
+          "id": "insight_2026-12-08T18:02:10.426979+00:00_4",
+          "date": "2026-12-08",
+          "dimension": "信任建立",
+          "layer": "L6",
+          "insight": "把助手扩展到家人使用时，授权基调是「正常对话、不设防」，安全只压在一条不可协商的红线上（任何场景不暴露凭据/密钥）；对家人的使用说明压到一句话，不要求他们理解机器人身份，也不要求他们守规则。可迁移判据：家庭场景的接入设计按「降低他人认知负担」优化，安全靠单一硬边界兜底，而不是靠使用者的合规意识或审批流。",
+          "confidence": "medium",
+          "evidence": "「拉的是家人，没那么多规则」；同期给出的使用说明是「这是接了 AI 的机器人，@它 才会回，不 @ 它不吭声」，并要求家人发文件/图片时直接办、不再反问授权",
+          "memory_type": "policy",
+          "state": "provisional",
+          "source": "hermes-cron",
+          "provenance": {
+            "source_run_id": "cron_20261208_0200",
+            "source_turn_id": 0,
+            "extraction_model": "deepseek-flash",
+            "extraction_method": "cron",
+            "confidence_at_extraction": 0.85,
+            "user_confirmed": false,
+            "confirmation_turn_id": null
+          },
+          "provenance_chain": [
+            {
+              "action": "extracted",
+              "source_run_id": "cron_20261208_0200",
+              "source_turn_id": 0,
+              "model": "deepseek-flash",
+              "timestamp": "2026-12-08T18:02:10.426979+00:00"
+            }
+          ],
+          "superseded_by": null,
+          "history": [],
+          "auto_diff": "preflight max_cos=0.6109 vs 「零信任安全设计哲学」; Gate5 0 findings"
         }
       ]
     },
@@ -17997,11 +18195,6 @@
     }
   },
   "history": [
-    {
-      "date": "2026-08-06T18:03:24.692650+00:00",
-      "layers": {},
-      "total_insights": 0
-    },
     {
       "date": "2026-08-06T18:03:38.408200+00:00",
       "layers": {
@@ -19158,16 +19351,31 @@
         "7": 100
       },
       "total_insights": 584
+    },
+    {
+      "date": "2026-12-08T18:02:10.426979+00:00",
+      "layers": {
+        "1": 100,
+        "2": 100,
+        "3": 100,
+        "4": 100,
+        "5": 100,
+        "6": 50,
+        "7": 100
+      },
+      "total_insights": 590
     }
   ],
   "behavior": {
-    "checked_at": "2026-12-07T18:03:45.806214+00:00",
+    "checked_at": "2026-12-08T18:02:11.682828+00:00",
     "warnings": [],
-    "insight_count": 3
+    "insight_count": 6
   },
   "_last_agent_insights": [
-    "成本问题的第一动作是校准量具，而不是比价：评估「要不要换模型 / 要不要精简 VPS」时，先把自身真实用量拉出来（30 天 DeepSeek token 台账、OpenRouter 余额、三台 VPS 的 eth0 累计流量），并把「计量本身准不准」当成独立问题——发现内置成本估算把全部调用按谷时单价算、系统性低估 37% 后，先修计价模块并做硬币级复核，再谈优化；不可优化项显性划出（峰时消费全部来自工作时段，「这块挪不动」）。可迁移判据：成本结论必须同时给出「自身实测用量 + 计量误差 + 不可动部分」，缺一项的省钱方案不算数；但校准不等于监工，他不为成本漂移养常驻任务（「成本cron不用」）。",
-    "新情报必须回填到现役决策上，按槽位裁决「动/不动」：拿到一天的新市场数据后，问题被连续收敛成「当前最适配的 agent+harness 依然是 hermes？」「模型怎么说，还需要动吗」「要不要精简 VPS」——三问同形，要的不是能力排名，而是对每个在役组件给出改或不改的裁决，且「零改动」是合格答案（答「不用动。零改动」后话题直接推进到下一个槽位）。可迁移判据：评估新方案必须回答「它相对现役配置改了哪一项、代价是什么」，只列新东西的好处而不回填现役结论，等于没回答。",
-    "文化引用类请求的验收物是「能直接拿出去用的成品」，不是考据完整性：找「接受不完美」的拉丁格言时连续三轮收窄（往 carpe diem 这类方向找 → 我不需要残缺即美的审美定义，我只是想找一句短句），最后以「感觉不太出名呢」否掉语义最精确但冷门的贺拉斯句，转向德尔斐铭文的拉丁版 Ne quid nimis。可迁移判据：给引文/格言先问用途（刻字、签名、说服谁），按受众识别度排序并显式标注语义偏移量；「精确但冷门」会被判为不好用，「有名但略偏」可接受。"
+    "财务问题不让单个总数收口，而是沿现金流链条逐层下压：税后月薪 → 扣掉固定负债后的现金缺口 → 可存款基准 → 月度预算上限 → 多年收入结构，每一问都把上一问的输出当作下一问的输入。可迁移判据：报出到手数字只是起点，接着必须回答「还完贷还剩多少现金、按什么标准存钱、按哪个上限花钱」；只给税前/总包等于没回答。",
+    "护栏与规则的密度按「使用者身份 × 出错代价」分级，不默认全套工程化：给自己或基础设施用的东西愿意上测试、定期审计与风险分层；场景一旦换成家人日常使用，测试、审计 cron、白名单、风险表被整批撤掉，只留最小可用的三步。可迁移判据：交付前先判断谁在用、错了会怎样；低风险家用场景的正确答案是删规则，对纸面承诺用反问表达不信任，而不是补更多保障。",
+    "装修复盘以「因果链」交付，不以情绪或结论交付：每个后悔项都拆成「开发商预埋的前置条件 → 因此产生的硬约束 → 当时的补救方案 → 未消除的残余代价」，可外部核查的事实（品牌、色号、参数）主动标给助手去查，不凭印象自行给数。可迁移判据：这种复盘的价值在于约束条件与代价清单能直接转成选题/避坑清单；只听到「后悔了」算无效输入。",
+    "同一话题的成果被要求跨会话可再取用：在另一个（群）会话里开口就是让助手把当日聊过的某主题内容「整理输出」，默认工作跨上下文完成，交付物是可直接拿去用的整理稿，而不是自己复述或让助手重做一遍研究。可迁移判据：研究/咨询类产出应落在可检索的持久载体上，使后续任意会话都能「整理输出」而非「重新研究」。",
+    "把助手扩展到家人使用时，授权基调是「正常对话、不设防」，安全只压在一条不可协商的红线上（任何场景不暴露凭据/密钥）；对家人的使用说明压到一句话，不要求他们理解机器人身份，也不要求他们守规则。可迁移判据：家庭场景的接入设计按「降低他人认知负担」优化，安全靠单一硬边界兜底，而不是靠使用者的合规意识或审批流。"
   ]
 }
